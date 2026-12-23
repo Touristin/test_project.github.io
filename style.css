@@ -1,0 +1,184 @@
+/* БАЗА: универсальный селектор, em */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #12122b;
+    color: #fff;
+}
+
+/* ШАПКА: */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1em;
+    padding: 1em 2em;
+    background: #1f1f45;
+}
+
+.logo { font-size: 1.5em; }
+
+.counters {
+    display: flex;
+    gap: 1.5em;
+}
+
+.counters b { color: #ffd93d; }
+
+/* КЛИКЕР: vw/vh, position */
+.clicker {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle, #2a2a60, #12122b);
+}
+
+.hero-object {
+    font-size: 8em;
+    cursor: pointer;
+    user-select: none;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.hint {
+    margin-top: 1em;
+    opacity: 0.6;
+}
+
+/* Вылетающие "+1" */
+.float {
+    position: absolute;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffd93d;
+    pointer-events: none;
+}
+
+/* CSS-анимация: @keyframes + transform */
+@keyframes pulse {
+    0%   { transform: scale(1) rotate(0deg); }
+    50%  { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* СЕКЦИИ */
+section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3em 2em;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 1em;
+    font-size: 2em;
+}
+
+/* МАГАЗИН: Grid + fr + gap */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5em;
+}
+
+.card {
+    background: #1f1f45;
+    border-radius: 15px;
+    padding: 1.5em;
+    text-align: center;
+    transition-property: transform, box-shadow;
+    transition-duration: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(255, 217, 61, 0.25);
+}
+
+.card-emoji { font-size: 3em; }
+.card h3 { margin: 0.3em 0; color: #ffd93d; }
+.price { font-weight: bold; }
+
+.buy {
+    margin-top: 1em;
+    padding: 0.7em 1.5em;
+    border: none;
+    border-radius: 10px;
+    background: #4a00e0;
+    color: #fff;
+    cursor: pointer;
+    transition-property: background-color, transform;
+    transition-duration: 0.3s;
+}
+
+.buy:hover { 
+    background: #6a2aff; 
+    transform: scale(1.05); 
+}
+.buy:active { transform: scale(0.95); }
+
+/* ТАБЛИЦА (М1У3) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1f1f45;
+}
+
+caption {
+    color: #ffd93d;
+    margin-bottom: 0.5em;
+}
+
+th, td {
+    padding: 1em;
+    text-align: center;
+    border: 1px solid #33336b;
+}
+
+th { background: #4a00e0; }
+
+/* ПРОМОКОД */
+.promo { text-align: center; }
+
+#code {
+    padding: 0.8em;
+    border-radius: 10px;
+    border: 2px solid #4a00e0;
+    background: #1f1f45;
+    color: #fff;
+    font-size: 1em;
+}
+
+#check {
+    padding: 0.8em 1.5em;
+    border: none;
+    border-radius: 10px;
+    background: #ff6b6b;
+    color: #fff;
+    cursor: pointer;
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+#check:hover { background: #ff8e8e; }
+
+#message {
+    margin-top: 1em;
+    min-height: 1.5em;
+    font-size: 1.2em;
+}
+
+footer {
+    text-align: center;
+    padding: 2em;
+    background: #0b0b1c;
+}

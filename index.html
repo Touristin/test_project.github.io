@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Мой кликер</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    </head>
+    
+    <body>
+        <!-- ШАПКА: Flexbox -->
+        <header class="top">
+            <h1 class="logo">🍕 Пицца-кликер</h1>
+            <div class="counters">
+                <span>Очки: <b id="score">0</b></span>
+                <span>За клик: <b id="per-click">1</b></span>
+                <span>В секунду: <b id="per-second">0</b></span>
+            </div>
+        </header>
+        <main>
+            <!-- КЛИКЕР: position + transform + anime.js -->
+            <section class="clicker" id="clicker">
+                <div class="hero-object" id="hero">🍕</div>
+                <p class="hint">Кликай по объекту и зарабатывай очки!</p>
+            </section>
+            <!-- МАГАЗИН: Grid + классы + цикл -->
+            <section>
+                <h2>Магазин улучшений</h2>
+                <div class="shop-grid" id="shop"></div>
+            </section>
+            <!-- ДОСТИЖЕНИЯ: таблица -->
+            <section>
+                <h2>Достижения</h2>
+                <table>
+                    <caption>Мой прогресс</caption>
+                    <tr>
+                        <th>Достижение</th>
+                        <th>Нужно очков</th>
+                        <th>Статус</th>
+                    </tr>
+                    <tr><td>Новичок</td><td>10</td><td class="status">🔒</td></tr>
+                    <tr><td>Любитель</td><td>50</td><td class="status">🔒</td></tr>
+                    <tr><td>Профи</td><td>200</td><td class="status">🔒</td></tr>
+                    <tr><td>Легенда</td><td>1000</td><td class="status">🔒</td></tr>
+                </table>
+            </section>
+
+            <!-- СЕКРЕТНЫЙ КОД: условия-->
+            <section class="promo">
+                <h2>Секретный код</h2>
+                <input type="text" id="code" placeholder="Введи код...">
+                <button id="check">Активировать</button>
+                <p id="message"></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>ФИО 2026</p>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>>
